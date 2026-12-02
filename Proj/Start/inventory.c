@@ -273,6 +273,47 @@ Notes:
 
 @param inv A pointer to the inventory
 */
+
+void inventory_add_existing(Inventory* inv, Item* item){
+    
+    char* name = item->name;
+    int quantity = item->quantity;
+
+    if(inv->buckets[hash_key(name)%inv->capacity] == NULL){
+        item->next = NULL;
+        inv->buckets[hash_key(name)%inv->capacity] = item;
+        inv->size++;
+    }
+    else{
+        Item* search = inv->buckets[hash_key(name)%inv->capacity];
+        while(1){
+           
+            if(strcmp(search->name, name) == 0){
+                search->quantity += quantity;
+                break;
+            }
+            else if(search->next == NULL){
+                Item* newItem = (Item*)calloc(1, sizeof(Item));
+                newItem->name = calloc(strlen(name)+1, sizeof(char));
+                strcpy(newItem->name, name);
+                newItem->quantity = quantity;
+                newItem->next = NULL;
+                search->next = newItem;
+                inv->size++;
+                break;
+            }
+            else{
+                search = search->next;
+            }
+        }
+        
+        
+        //inv->buckets[hash_key(name)]->quantity += quantity;
+    }
+
+}
+
+
 void inventory_resize(Inventory* inv) {
     // TODO: Phase 2
     // todo, e.g. "AAAAAAAAA"
@@ -336,28 +377,33 @@ void inventory_resize(Inventory* inv) {
     inv->buckets = newBuckets;
     
     // prev will be copy of list to free it, i realize now that since i am using .next to connect everything, i either need to work around that, or make new items to put into the buckets
+    
+    // changed to reuse items, instead of wiping everything and rebuilding (tests require this)
     prev = listOne;
     inv->size = 0;
     inv->capacity = newCap;
     while(prev != NULL){
-        
-        inventory_add(inv, prev->name, prev->quantity);
-        prev = prev->next;
+        listOne = prev->next;
+        inventory_add_existing(inv, prev);
+        prev = listOne;
     }
 
     // ts genuinely so fucked
 
     // now freeing all old items...
-    while(listOne != NULL){
+   /* while(listOne != NULL){
         prev = listOne->next;
         free(listOne->name);
         free(listOne);
         listOne = prev;
     }
-    
+    */
+
     // this was actually horrific i am sorry to myself
 
 }
+
+
 
 
 /*
@@ -388,6 +434,9 @@ void inventory_destroy(Inventory* inv) {
     Item* listOne = NULL;
     Item* prev;
     Item* temp = NULL;
+    if(inv == NULL){
+        return;
+    }
     for(i = 0; i < inv->capacity; i++){
         if(inv->buckets[i] != NULL){
             listOne = inv->buckets[i];
