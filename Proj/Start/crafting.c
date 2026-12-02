@@ -28,7 +28,28 @@ To modify the inventory call functions from inventory.c
 */
 int craft_item(Inventory* inv, const char* target) {
     // TODO: Phase 3
-    (void)inv;
-    (void)target;
+    Recipe* recipe = recipe_find(target);
+    if(recipe == NULL){
+      return 0;
+    }
+    else{
+      Item* ing_a = inventory_find(inv, recipe->ingredient_a);
+      Item* ing_b = inventory_find(inv, recipe->ingredient_b);
+      int quan_a = ing_a->quantity;
+      int quan_b = ing_b->quantity;
+
+
+
+      if(quan_a < recipe->amount_a || quan_b < recipe->amount_b){
+         return 0;
+      }
+      else{
+         inventory_consume(inv, ing_a->name, recipe->amount_a);
+         inventory_consume(inv, ing_b->name, recipe->amount_b);
+         inventory_add(inv, recipe->result, 1);
+         return 1;
+      }
+    }
+
     return 0;
 }

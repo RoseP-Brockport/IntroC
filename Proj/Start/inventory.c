@@ -416,8 +416,24 @@ One item per line.
 @param inv A pointer to the inventory
 */
 void inventory_print(const Inventory* inv) {
-    // TODO: Phase 3
-    (void)inv;
+    
+    if(inv == NULL){
+        return;
+    }
+    else if(inv->size == 0){
+        printf("Inventory is empty.\n");
+    }
+    else{
+        for(int i = 0; i < inv->capacity; i++){
+            if(inv->buckets[i] != NULL){
+                Item* current = inv->buckets[i];
+                while(current != NULL){
+                    printf("%s: %d", current->name, current->quantity);
+                    current = current->next;
+                }
+            }
+        }
+    }
 }
 
 /*
@@ -479,3 +495,5 @@ void inventory_destroy(Inventory* inv) {
     free(inv->buckets);
     free(inv);
 }
+
+
