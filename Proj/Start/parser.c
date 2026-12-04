@@ -63,7 +63,6 @@ with the command type and any required arguments.
 
 Commands that are not recognized, contain an incorrect number of
 arguments, or contain invalid item names or quantities are rejected.
-
 @param line string containing the complete command to be interpreted
 @param out pointer to the Command structure that will store the
            interpreted command and its arguments
