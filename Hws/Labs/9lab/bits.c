@@ -1,0 +1,72 @@
+#include <stdlib.h>
+#include <stdio.h>
+
+/*
+This function determines if the bit at the specified position is a 1.
+If the position is a 1, 1 is returned. 0 otherwise.
+
+Positions start counting at 0.
+
+@param bits the integer (bits) to check
+@param position the integer poistion to check
+
+@return 1 if the bit at position is 1, 0 otherwise
+*/
+int is_set(unsigned int bits, unsigned int position) {
+    
+    return -1;
+
+}
+
+/*
+This function counts and returns the number of bits set to 1. 
+
+DO NOT JUST USE POWER OF 2 LOGIC TO DETERMINE THE ANSWER.
+You may make use of is_set to complete this task
+You may assume an unsigned integer is 32 bits
+
+@param bits the integer (bits) to check
+
+@return the number of bits set to 1
+*/
+int count_set(unsigned int bits) {
+
+    return -1;
+
+}
+
+/*
+This function multiplies or divides by a power of 2.
+The result is updated into the bits pointer
+If the multiplier is positive, it is multiplication 
+If the multiplier is negative, it is division 
+
+The multiplier is the power of 2, so 3 is 2^3, not just 3
+Further example, -2 means divide by 2^2, 5 means multiply by 2^5
+
+Division should truncate. Do not worry about handling remainders
+from a power of 2 shift operation.
+
+@param p_bits a pointer to the integer (bits) to modify
+@param multiplier the power of two to multiple or divide by
+*/
+void mul_div(unsigned int* p_bits, int multiplier) {
+
+    return;
+
+}
+
+/*
+This function flips a bit at the given position in the bits pointer.
+
+@param p_bits a pointer to the integer (bits) to modify
+@param position the poisition to flip the bit at
+*/
+void flip_bit(unsigned int* p_bits,unsigned int position) {
+
+    return;
+
+}
+
+
+
